@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
       return reply({ error: "Only free models are enabled." }, 503);
     let rateLimited = false;
     for (const candidate of [
-      ...new Set([selected, "google/gemma-4-31b-it:free"]),
+      ...new Set([selected, "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"]),
     ]) {
       try {
         const response = await fetch(
