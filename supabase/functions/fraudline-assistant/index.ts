@@ -64,12 +64,12 @@ Deno.serve(async (req) => {
       );
     const selected =
       Deno.env.get("FRAUDLINE_OPENROUTER_MODEL") ??
-      "inclusionai/ling-3.2-flash:free";
+      "openrouter/free";
     if (!freeModel(selected))
       return reply({ error: "Only free models are enabled." }, 503);
     let rateLimited = false;
     for (const candidate of [
-      ...new Set([selected, "particle-ai/particle-1:free"]),
+      ...new Set([selected, "google/gemma-4-31b-it:free"]),
     ]) {
       try {
         const response = await fetch(
